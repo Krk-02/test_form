@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Personal Information Form</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom focus styles for better accessibility */
+        .form-input:focus, .form-select:focus, .form-radio:focus, .form-checkbox:focus {
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+            border-color: #3b82f6; /* focus:border-blue-500 */
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5); /* ring-2 ring-blue-500/50 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 antialiased">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8">
+        <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg p-6 sm:p-8">
+            <!-- Form Header -->
+            <div class="text-center mb-8">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">Personal Information Form</h1>
+                <p class="text-gray-600 mt-2">Please fill out your details below. All fields are for demonstration purposes.</p>
+            </div>
+
+            <!-- Form Element -->
+            <form id="personalInfoForm" class="space-y-8" novalidate>
+
+                <!-- Basic Information Section -->
+                <fieldset class="border border-gray-200 rounded-lg p-6">
+                    <legend class="text-xl font-semibold text-gray-700 px-2">Basic Information</legend>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                        <div>
+                            <label for="fullName" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" placeholder="e.g., Jane Doe" required class="form-input w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg transition duration-200 focus:bg-white">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" required class="form-input w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg transition duration-200 focus:bg-white">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="(123) 456-7890" class="form-input w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg transition duration-200 focus:bg-white">
+                        </div>
+                        <div>
+                            <label for="dob" class="block text-sm font-medium text-gray-700 mb-1">Date of Birth</label>
+                            <input type="date" id="dob" name="dob" class="form-input w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg transition duration-200 focus:bg-white text-gray-500">
+                        </div>
+                        <div class="md:col-span-2">
+                             <label class="block text-sm font-medium text-gray-700 mb-2">Gender</label>
+                             <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="gender" value="Male" class="form-radio h-4 w-4 text-blue-600 border-gray-300">
+                                    <span class="ml-2 text-gray-700">Male</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="gender" value="Female" class="form-radio h-4 w-4 text-blue-600 border-gray-300">
+                                    <span class="ml-2 text-gray-700">Female</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="gender" value="Other" class="form-radio h-4 w-4 text-blue-600 border-gray-300">
+                                    <span class="ml-2 text-gray-700">Other</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="radio" name="gender" value="Prefer not to say" class="form-radio h-4 w-4 text-blue-600 border-gray-300">
+                                    <span class="ml-2 text-gray-700">Prefer not to say</span>
+                                </label>
+                             </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Address Information Section -->
+                <fieldset class="border border-gray-200 rounded-lg p-6">
+                    <legend class="text-xl font-semibold text-gray-700 px-2">Address</legend>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                        <div class="md:col-span-2">
+                            <label for="streetAddress" class="block text-sm font-medium text-gray-700 mb-1">Street Address</label>
+                            <input type="text" id="streetAddress" name="streetAddress" placeholder="123 Main Street" class="form-input w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg transition duration-200 focus:bg-white">
+                        </div>
+                        <div>
+                            <label for="city" class="block text-sm font-medium text-gray-700 mb-1">City</label>
+                            <input type="text" id="city" name="city" placeholder="Anytown" class="form-input w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg transition duration-200 focus:bg-white">
+                        </div>
+                        <div>
+                            <label for="state" class="block text-sm font-medium text-gray-700 mb-1">State / Province</label>
+                            <input type="text" id="state" name="state" placeholder="California" class="form-input w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg transition duration-200 focus:bg-white">
+                        </div>
+                        <div>
+                            <label for="zipCode" class="block text-sm font-medium text-gray-700 mb-1">ZIP / Postal Code</label>
+                            <input type="text" id="zipCode" name="zipCode" placeholder="12345" class="form-input w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg transition duration-200 focus:bg-white">
+                        </div>
+                        <div>
+                            <label for="country" class="block text-sm font-medium text-gray-700 mb-1">Country</label>
+                            <select id="country" name="country" class="form-select w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg transition duration-200 focus:bg-white">
+                                <option value="">Select a country</option>
+                                <option value="USA">United States</option>
+                                <option value="Canada">Canada</option>
+                                <option value="UK">United Kingdom</option>
+                                <option value="Australia">Australia</option>
+                                <option value="India">India</option>
+                                <!-- Add more countries as needed -->
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Additional Details Section -->
+                <fieldset class="border border-gray-200 rounded-lg p-6">
+                    <legend class="text-xl font-semibold text-gray-700 px-2">Additional Details</legend>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                        <div class="md:col-span-2">
+                            <label for="bio" class="block text-sm font-medium text-gray-700 mb-1">Brief Bio</label>
+                            <textarea id="bio" name="bio" rows="4" placeholder="Tell us a little about yourself..." class="form-input w-full px-4 py-2 bg-gray-50 border border-gray-300 rounded-lg transition duration-200 focus:bg-white"></textarea>
+                        </div>
+                        <div>
+                            <label for="profilePicture" class="block text-sm font-medium text-gray-700 mb-1">Profile Picture</label>
+                            <input type="file" id="profilePicture" name="profilePicture" accept="image/*" class="form-input w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                        </div>
+                        <div>
+                             <label class="block text-sm font-medium text-gray-700 mb-2">Languages Spoken</label>
+                             <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+                                <label class="inline-flex items-center">
+                                    <input type="checkbox" name="languages" value="English" class="form-checkbox h-4 w-4 text-blue-600 border-gray-300 rounded">
+                                    <span class="ml-2 text-gray-700">English</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="checkbox" name="languages" value="Spanish" class="form-checkbox h-4 w-4 text-blue-600 border-gray-300 rounded">
+                                    <span class="ml-2 text-gray-700">Spanish</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="checkbox" name="languages" value="French" class="form-checkbox h-4 w-4 text-blue-600 border-gray-300 rounded">
+                                    <span class="ml-2 text-gray-700">French</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="checkbox" name="languages" value="Marathi" class="form-checkbox h-4 w-4 text-blue-600 border-gray-300 rounded">
+                                    <span class="ml-2 text-gray-700">Marathi</span>
+                                </label>
+                             </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Preferences Section -->
+                <fieldset class="border border-gray-200 rounded-lg p-6">
+                    <legend class="text-xl font-semibold text-gray-700 px-2">Preferences</legend>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Communication Preferences</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="communication" value="newsletter" class="form-checkbox h-4 w-4 text-blue-600 border-gray-300 rounded">
+                                    <span class="ml-2 text-gray-700">Subscribe to our weekly newsletter</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="communication" value="promotions" class="form-checkbox h-4 w-4 text-blue-600 border-gray-300 rounded">
+                                    <span class="ml-2 text-gray-700">Receive promotional offers via email</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Agreement & Submission -->
+                <div class="space-y-6">
+                    <div class="flex items-start">
+                        <div class="flex items-center h-5">
+                            <input id="terms" name="terms" type="checkbox" required class="form-checkbox h-4 w-4 text-blue-600 border-gray-300 rounded">
+                        </div>
+                        <div class="ml-3 text-sm">
+                            <label for="terms" class="font-medium text-gray-700">I agree to the <a href="#" class="text-blue-600 hover:underline">Terms and Conditions</a></label>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end space-x-4">
+                         <button type="reset" class="px-6 py-2 border border-gray-300 rounded-lg text-sm font-semibold text-gray-700 hover:bg-gray-100 transition duration-200">
+                            Reset
+                        </button>
+                        <button type="submit" class="px-8 py-3 bg-blue-600 text-white rounded-lg font-semibold text-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-200 shadow-md hover:shadow-lg">
+                            Submit Information
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+        
+        <!-- Results Display Area -->
+        <div id="resultsContainer" class="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg p-6 sm:p-8 mt-10 hidden">
+            <h2 class="text-3xl font-bold text-gray-900 text-center mb-6">Submitted Information</h2>
+            <div id="resultsContent" class="space-y-4 text-gray-700 border-t border-gray-200 pt-6">
+                <!-- Submitted data will be injected here by JavaScript -->
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Main script to handle form submission and display results
+        const form = document.getElementById('personalInfoForm');
+        const resultsContainer = document.getElementById('resultsContainer');
+        const resultsContent = document.getElementById('resultsContent');
+
+        form.addEventListener('submit', function(event) {
+            // Prevent the default form submission behavior
+            event.preventDefault();
+
+            // Clear previous results
+            resultsContent.innerHTML = '';
+
+            // Use FormData to easily gather all form fields
+            const formData = new FormData(form);
+            let resultsHTML = '<dl class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">';
+
+            // Helper function to create a display entry
+            const createEntry = (term, definition) => {
+                if (definition) {
+                    return `
+                        <div class="p-2 rounded-lg bg-gray-50">
+                            <dt class="text-sm font-semibold text-gray-500">${term}</dt>
+                            <dd class="mt-1 text-md text-gray-900 break-words">${definition}</dd>
+                        </div>
+                    `;
+                }
+                return '';
+            };
+            
+            // Iterate over form entries
+            for (const [key, value] of formData.entries()) {
+                // Skip empty fields, file inputs, and checkboxes (handled separately)
+                if (value && typeof value !== 'object' && key !== 'terms' && key !== 'languages' && key !== 'communication') {
+                    const label = form.querySelector(`label[for="${key}"]`)?.textContent || key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
+                    resultsHTML += createEntry(label, value);
+                }
+            }
+
+            // Handle special cases: Checkboxes
+            const languages = formData.getAll('languages').join(', ') || 'N/A';
+            resultsHTML += createEntry('Languages Spoken', languages);
+            
+            const communicationPrefs = formData.getAll('communication').join(', ') || 'N/A';
+            resultsHTML += createEntry('Communication Preferences', communicationPrefs);
+
+            // Handle file input
+            const profilePic = document.getElementById('profilePicture').files[0];
+            resultsHTML += createEntry('Profile Picture', profilePic ? profilePic.name : 'No file uploaded');
+
+            resultsHTML += '</dl>';
+            resultsContent.innerHTML = resultsHTML;
+
+            // Show the results container and scroll to it
+            resultsContainer.classList.remove('hidden');
+            resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // Optional: Reset button functionality to hide results
+        form.addEventListener('reset', function() {
+            resultsContainer.classList.add('hidden');
+        });
+    </script>
+
+</body>
+</html>
